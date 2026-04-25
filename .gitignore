@@ -1,0 +1,95 @@
+# foehn-pay .gitignore
+# last updated: sometime in february i think? — Lena asked me to add the rust stuff
+# TODO: check if we still need the wasm-pack output dirs, ask Tobias (#CR-2291)
+
+# ----- secrets / credentials -----
+#絶対にコミットしないで
+.env
+.env.*
+!.env.example
+secrets/
+config/local.yml
+config/production.yml
+*.pem
+*.key
+*.p12
+credentials.json
+service-account*.json
+
+# hardcoded junk i keep forgetting to clean up before pushing
+# (Fatima said "just use env vars" yes i KNOW)
+config/keys_do_not_commit.toml
+
+# ----- python -----
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.Python
+dist/
+build/
+*.egg-info/
+.eggs/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+# why does pytest keep generating this in the root dir
+.cache/
+
+# ----- rust -----
+target/
+# release binaries — do not commit these, Pieter
+foehn-pay-server
+foehn-pay-worker
+foehn-cli
+*.rlib
+*.rmeta
+Cargo.lock.bak
+
+# ----- go -----
+# usando go para el servicio de pricing, ojalá hubiera usado rust desde el principio
+bin/
+*.exe
+*.test
+vendor/
+# go build cache leaks sometimes
+/tmp/
+
+# ----- node / frontend -----
+node_modules/
+.next/
+.nuxt/
+out/
+dist/
+.parcel-cache/
+*.tsbuildinfo
+
+# ----- wasm -----
+pkg/
+wasm-pack.log
+# JIRA-8827 — wasm output was 40MB, still investigating
+
+# ----- os nonsense -----
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+
+# ----- editors -----
+.idea/
+.vscode/settings.json
+*.sublime-workspace
+.cursor/
+
+# ----- misc build artifacts -----
+*.log
+logs/
+*.tmp
+*.bak
